@@ -5,19 +5,24 @@ import { validate } from "../Utils/validate";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  updateProfile,
 } from "firebase/auth";
 import { auth } from "../Utils/firebase";
+import { useDispatch } from "react-redux";
+import { addUser } from "../Utils/userSlice";
 
 const Login = () => {
   const [isSignedIn, setIsSignedIn] = useState(true);
   const [errorMessage, setErrorMessage] = useState(null);
+  const dispatch = useDispatch();
   const handleSignInForm = () => {
     setIsSignedIn(!isSignedIn);
   };
   const navigate = useNavigate();
   // We will be fetching the email and the password from the help of the useRef
-  const email = useRef();
-  const password = useRef();
+  const name = useRef(null);
+  const email = useRef(null);
+  const password = useRef(null);
   const handleSumbitButton = () => {
     const message = validate(email.current.value, password.current.value);
     setErrorMessage(message);
@@ -33,7 +38,26 @@ const Login = () => {
         .then((userCredential) => {
           // Signed up
           const user = userCredential.user;
-          navigate("/browse");
+          updateProfile(user, {
+            displayName: name.current.value,
+            photoURL: "https://example.com/jane-q-user/profile.jpg",
+          })
+            .then(() => {
+              // Profile updated!
+              const { uid, email, displayName, photoURL } = auth.currentUser;
+              dispatch(
+                addUser({
+                  uid: uid,
+                  email: email,
+                  displayName: displayName,
+                  photoURL: photoURL,
+                }),
+              );
+              navigate("/browse");
+            })
+            .catch((error) => {
+              setErrorMessage(error.message);
+            });
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -78,6 +102,7 @@ const Login = () => {
         </h1>
         {!isSignedIn && (
           <input
+            ref={name}
             className="w-full p-3 my-4 outline-1 outline-gray-500 rounded-xl"
             type="text"
             placeholder="Name"

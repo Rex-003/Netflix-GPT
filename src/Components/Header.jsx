@@ -48,7 +48,7 @@ const Header = () => {
         {user && (
           <div className="p-8 font-bold mr-10 text-xl">
             <button className="cursor-pointer" onClick={handlesSignOut}>
-              <FaSignOutAlt size={35} />
+              <FaSignOutAlt color="white" size={35} />
             </button>
           </div>
         )}

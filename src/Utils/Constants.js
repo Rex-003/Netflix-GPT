@@ -5,7 +5,14 @@ export const API_OPTIONS = {
   method: "GET",
   headers: {
     accept: "application/json",
-    Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxN2E0N2IwNjlmNDJlYWYzNWZiMWQzNjg5ZjJlNzYyYyIsIm5iZiI6MTc4MzkzNDY2MS40NzEsInN1YiI6IjZhNTRhZWM1MzBiOWIxN2RmNGI1MmQxMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.40cHIg5h07KMe4Gkm_AW93gPQJlHFz8-aiSfacO4fnw",
+    Authorization: "Bearer " + import.meta.env.VITE_TMDB_KEY,
   },
 };
+
+export const CDN_URL = "https://image.tmdb.org/t/p/w200/";
+
+export const SUPPORTED_LANGUAGE = [
+  { indentifier: "en", name: "English" },
+  { indentifier: "hindi", name: "Hindi" },
+  { indentifier: "spanish", name: "Spanish" },
+];
